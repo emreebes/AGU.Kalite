@@ -1,0 +1,55 @@
+services:
+  cms_kalite_tr_app:
+    image: docker.agu.edu.tr/lara620-php724:1.0.1 # lara620-php724:latest
+    container_name: cms-kalite-tr-app
+    hostname: cms-kalite-tr-app
+    restart: unless-stopped
+    working_dir: /var/www/kalite-tr
+    volumes:
+      - ./tr:/var/www/kalite-tr
+      - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
+      - /etc/localtime:/etc/localtime:ro
+
+  cms_kalite_tr_web:
+    image: nginx:alpine
+    container_name: cms-kalite-tr-web
+    hostname: cms-kalite-tr-web
+    restart: unless-stopped
+    ports:
+      - 9030:80
+    volumes:
+      - ./tr:/var/www/kalite-tr
+      - ./nginx/conf.d/app-tr.conf:/etc/nginx/conf.d/app-tr.conf:ro
+      - ../../nginx/certs/server.key:/etc/nginx/certs/server.key:ro
+      - ../../nginx/certs/server.crt:/etc/nginx/certs/server.crt:ro
+      - /etc/localtime:/etc/localtime:ro
+
+  cms_kalite_en_app:
+    image: docker.agu.edu.tr/lara620-php724:1.0.1 # lara620-php724:latest
+    container_name: cms-kalite-en-app
+    hostname: cms-kalite-en-app
+    restart: unless-stopped
+    working_dir: /var/www/kalite-en
+    volumes:
+      - ./en:/var/www/kalite-en
+      - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
+      - /etc/localtime:/etc/localtime:ro
+
+  cms_kalite_en_web:
+    image: nginx:alpine
+    container_name: cms-kalite-en-web
+    hostname: cms-kalite-en-web
+    restart: unless-stopped
+    ports:
+      - 9031:80
+    volumes:
+      - ./en:/var/www/kalite-en
+      - ./nginx/conf.d/app-en.conf:/etc/nginx/conf.d/app-en.conf:ro
+      - ../../nginx/certs/server.key:/etc/nginx/certs/server.key:ro
+      - ../../nginx/certs/server.crt:/etc/nginx/certs/server.crt:ro
+      - /etc/localtime:/etc/localtime:ro
+
+networks:
+  default:
+    name: docker-shared-network
+    external: true

@@ -1,0 +1,17 @@
+# Laravel uploads
+public/uploads/kalite/
+
+# Environment
+.env
+.env.*
+
+# Laravel
+/vendor/
+/node_modules/
+/storage/logs/
+/storage/framework/cache/
+/storage/framework/sessions/
+/storage/framework/views/
+
+# OS
+.DS_Store

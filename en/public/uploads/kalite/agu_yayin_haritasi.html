@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Abdullah Gül Üniversitesi Yayın Haritası</title>
+    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            text-align: center;
+            position: relative;
+            padding-top: 20px;
+        }
+        .logo {
+            position: absolute;
+            top: 10px;
+            right: 30px;
+            width: 100px;
+        }
+        .subtitle {
+            text-align: center;
+            font-size: 16px;
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+        .footer a {
+            text-decoration: none;
+            color: #b30000;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="http://kalite.agu.edu.tr" target="_blank">
+            <img src="https://kalite.agu.edu.tr/uploads/kalite/agu-logo.png" alt="AGÜ Logo" class="logo">
+        </a>
+        <h2>Abdullah Gül Üniversitesi Uluslararası İşbirliği ile Yapılan Yayınlarının Ülkelere Göre Dağılımı</h2>
+    </div>
+    <p class="subtitle">
+        AGÜ, ülkemiz önde gelen üniversiteleri arasında uluslararası yayın sayısı ve yayınlarına yapılan atıf sayısı açısından en önde gelen üniversitelerdendir.
+        Yayın listesi SCOPUS'tan alınmıştır.
+    </p>
+
+    <div id="map" style="width:100%; height:85vh;"></div>
+
+    <div class="footer">
+        <p><a href="http://kalite.agu.edu.tr" target="_blank">AGÜ Anasayfasına dönmek için tıklayınız.</a></p>
+    </div>
+
+    <script>
+        const data = [{"country":"Turkey","value":"74"},{"country":"United States","value":"203"},{"country":"United Kingdom","value":"92"},{"country":"China","value":"86"},{"country":"Pakistan","value":"58"},{"country":"Malaysia","value":"50"},{"country":"South Korea","value":"46"},{"country":"Israel","value":"46"},{"country":"Germany","value":"46"},{"country":"Saudi Arabia","value":"43"},{"country":"Italy","value":"41"},{"country":"Türkiye","value":"39"},{"country":"Spain","value":"38"},{"country":"Greece","value":"35"},{"country":"Netherlands","value":"33"},{"country":"United Arab Emirates","value":"32"},{"country":"Singapore","value":"32"},{"country":"Sweden","value":"30"},{"country":"Japan","value":"29"},{"country":"Romania","value":"27"},{"country":"Iran","value":"27"},{"country":"India","value":"26"},{"country":"Portugal","value":"25"},{"country":"Norway","value":"25"},{"country":"Poland","value":"23"},{"country":"Australia","value":"23"},{"country":"France","value":"22"},{"country":"Kuwait","value":"20"},{"country":"Cyprus","value":"16"},{"country":"Canada","value":"16"},{"country":"Oman","value":"15"},{"country":"South Africa","value":"13"},{"country":"Algeria","value":"13"},{"country":"Morocco","value":"12"},{"country":"Russian Federation","value":"11"},{"country":"Palestine","value":"11"},{"country":"Ireland","value":"11"},{"country":"Malta","value":"10"},{"country":"Iraq","value":"10"},{"country":"Hong Kong","value":"10"},{"country":"Denmark","value":"10"},{"country":"Qatar","value":"9"},{"country":"Indonesia","value":"9"},{"country":"Serbia","value":"8"},{"country":"Jordan","value":"8"},{"country":"Egypt","value":"8"},{"country":"Croatia","value":"8"},{"country":"Switzerland","value":"7"},{"country":"Finland","value":"7"},{"country":"Czech Republic","value":"7"},{"country":"Colombia","value":"7"},{"country":"Ukraine","value":"5"},{"country":"Taiwan","value":"5"},{"country":"Nigeria","value":"5"},{"country":"Mexico","value":"5"},{"country":"Iceland","value":"5"},{"country":"Bosnia and Herzegovina","value":"5"},{"country":"Austria","value":"5"},{"country":"North Macedonia","value":"4"},{"country":"Luxembourg","value":"4"},{"country":"Hungary","value":"4"},{"country":"Estonia","value":"4"},{"country":"Belgium","value":"4"},{"country":"Belarus","value":"4"},{"country":"Tunisia","value":"3"},{"country":"Thailand","value":"3"},{"country":"Slovakia","value":"3"},{"country":"New Zealand","value":"3"},{"country":"Lebanon","value":"3"},{"country":"Latvia","value":"3"},{"country":"Bulgaria","value":"3"},{"country":"Brazil","value":"3"},{"country":"Viet Nam","value":"2"},{"country":"Undefined","value":"2"},{"country":"Slovenia","value":"2"},{"country":"Namibia","value":"2"},{"country":"Mauritius","value":"2"},{"country":"Lithuania","value":"2"},{"country":"Bahrain","value":"2"},{"country":"Albania","value":"2"},{"country":"Uzbekistan","value":"1"},{"country":"Sri Lanka","value":"1"},{"country":"San Marino","value":"1"},{"country":"Philippines","value":"1"},{"country":"Myanmar","value":"1"},{"country":"Montenegro","value":"1"},{"country":"Moldova","value":"1"},{"country":"Kyrgyzstan","value":"1"},{"country":"Kazakhstan","value":"1"},{"country":"Georgia","value":"1"},{"country":"Fiji","value":"1"},{"country":"Chile","value":"1"},{"country":"Cambodia","value":"1"},{"country":"Azerbaijan","value":"1"},{"country":"Argentina","value":"1"}];
+
+        const countries = data.map(item => item.country);
+        const values = data.map(item => item.value);
+        const texts = data.map(item => item.country + ": " + item.value);
+
+        const trace = {
+            type: 'choropleth',
+            locationmode: 'country names',
+            locations: countries,
+            z: values,
+            text: texts,
+            hoverinfo: 'text',
+            colorscale: 'Oranges',
+            showscale: false,
+            name: ''
+        };
+
+        const text_trace = {
+            type: 'scattergeo',
+            locationmode: 'country names',
+            locations: countries,
+            text: values.map(v => v.toString()),
+            mode: 'text',
+            textfont: {
+                size: 9,
+                color: 'black'
+            },
+            name: '',
+            hoverinfo: 'skip'
+        };
+
+        const layout = {
+            geo: {
+                projection: {
+                    type: 'natural earth'
+                }
+            },
+            showlegend: false
+        };
+
+        Plotly.newPlot('map', [trace, text_trace], layout);
+    </script>
+</body>
+</html>

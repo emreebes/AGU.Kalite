@@ -1,0 +1,177 @@
+a {
+  color: #6F0B36;
+}
+
+a:hover {
+  color: #3f51b3;
+}
+
+.section-titile-bg {
+  color: #6F0B36;
+}
+
+.section-title::before{
+  background-color: #5166d8;
+}
+
+.subtitle{
+  color: #6F0B36;
+}
+
+.btn-common {
+  background: #6F0B36;
+}
+
+.btn-common:hover, .btn-common:focus {
+  background: #3f51b3 !important;
+}
+
+.btn-round {
+  background: #6F0B36 !important;
+}
+
+.btn-round:hover {
+  background: #3f51b3 !important;
+}
+
+a.back-to-top i {
+  background-color: #6F0B36;
+}
+
+.slicknav_btn{
+  border-color: #fafafa;
+}
+
+.slicknav_menu .slicknav_icon-bar{
+  background: #fafafa;
+}
+.slicknav_menu .slicknav_icon-bar:hover{
+  background: #fafafa;
+}
+.navbar li.active a.nav-link{
+  color: #fafafa!important;
+}
+.navbar-expand-lg .navbar-nav .nav-link:hover{
+  color: #fafafa !important;
+}
+.dropdown .dropdown-item:focus, .dropdown .dropdown-item:hover{
+  color: #fafafa;
+}
+.dropdown .dropdown-menu .dropdown-item.active, .dropdown .dropdown-menu .dropdown-item:active{
+  color: #6F0B36;
+  background-color: #fafafa;
+}
+.work-counter-widget i {
+  color: #6F0B36;
+}
+.portfolio-nav ul.nav li a:hover,
+.portfolio-nav ul.nav li a.active{
+  background: #6F0B36;
+}
+
+.about-single i {
+  color: #6F0B36;
+}
+
+.about-single:hover i {
+  background: #6F0B36;
+}
+.Material-tab ul.nav.nav-tabs li .active{
+  background: #6F0B36 !important;
+}
+.single-blog-post .post-meta a:hover {
+  color: #6F0B36;
+}
+
+.contact-widget-section .single-contact-widget i {
+  color: #6F0B36;
+}
+
+.single-service-widget i {
+  color: #6F0B36;
+}
+#testimonial-carousel .owl-pagination .owl-page.active span {
+  background: #6F0B36;
+}
+
+.form-submit button.btn-common.disabled {
+  background: #6F0B36 !important;
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.owl-carousel .owl-controls .owl-page.active span {
+  border: none;
+  background: #fff !important;
+  opacity: 1;
+}
+
+.Material-tab-default ul.nav.nav-tabs li.active a {
+  color: #6F0B36;
+}
+
+.Material-default-accordion .panel-default .panel-heading a {
+  background-color: #6F0B36;
+}
+
+.icon-round, .icon-box {
+  background: #6F0B36;
+}
+
+.icon-common {
+  color: #6F0B36;
+}
+
+.price span {
+  color: #6F0B36;
+}
+
+.pricing-button a.btn-pricing {
+  background-color: #6F0B36;
+}
+
+.Material-error-section h1 {
+  color: #6F0B36;
+}
+
+.comment-box .form-control, .comment-box textarea {
+  font-weight: 500;
+  color: #6F0B36;
+}
+
+.find-widget {
+  padding: 10px 0;
+}
+
+.find-widget i {
+  background: #6F0B36;
+}
+.footer-widget-container{
+  border-top: 4px solid #6F0B36;
+}
+ul.footer-contact li span{
+  background: #6F0B36;
+}
+.footer-contact ul li i{
+  background: #6F0B36;
+  border-color: #6F0B36;
+}
+.page-footer .link-widget ul li a:hover{
+  color: #6F0B36;
+}
+.page-footer .recent-widget p a:hover{
+  color: #6F0B36;
+}
+
+.form-group.is-focused .form-control {
+    outline: 0;
+    background-image: -webkit-gradient(linear, left top, left bottom, from(#6F0B36), to(#6F0B36)),
+    -webkit-gradient(linear, left top, left bottom, from(#D2D2D2), to(#D2D2D2));
+    background-image: -webkit-linear-gradient(#6F0B36, #6F0B36), -webkit-linear-gradient(#D2D2D2, #D2D2D2);
+    background-image: -o-linear-gradient(#6F0B36, #6F0B36), -o-linear-gradient(#D2D2D2, #D2D2D2);
+    background-image: linear-gradient(#6F0B36, #6F0B36), linear-gradient(#D2D2D2, #D2D2D2);
+}
+
+.page-footer .footer-title::before{
+  background: #6F0B36;
+}

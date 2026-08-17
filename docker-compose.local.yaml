@@ -1,0 +1,90 @@
+services:
+  cms_kalite_db:
+    image: mysql:8.0
+    container_name: cms-kalite-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_secret
+      MYSQL_DATABASE: cms_kalite_tr_db
+      MYSQL_USER: kalite_user
+      MYSQL_PASSWORD: kalite_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - kalite_db_data:/var/lib/mysql
+      - ./mysql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 10s
+      retries: 5
+
+  cms_kalite_tr_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cms-kalite-tr-app
+    hostname: cms-kalite-tr-app
+    restart: unless-stopped
+    working_dir: /var/www/kalite-tr
+    environment:
+      DB_HOST: cms-kalite-db
+      DB_PORT: 3306
+      DB_DATABASE: cms_kalite_tr_db
+      DB_USERNAME: kalite_user
+      DB_PASSWORD: kalite_pass
+    volumes:
+      - ./tr:/var/www/kalite-tr
+      - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    depends_on:
+      cms_kalite_db:
+        condition: service_healthy
+
+  cms_kalite_tr_web:
+    image: nginx:alpine
+    container_name: cms-kalite-tr-web
+    hostname: cms-kalite-tr-web
+    restart: unless-stopped
+    ports:
+      - "9030:80"
+    volumes:
+      - ./tr:/var/www/kalite-tr
+      - ./nginx/conf.d/app-tr.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - cms_kalite_tr_app
+
+  cms_kalite_en_app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cms-kalite-en-app
+    hostname: cms-kalite-en-app
+    restart: unless-stopped
+    working_dir: /var/www/kalite-en
+    environment:
+      DB_HOST: cms-kalite-db
+      DB_PORT: 3306
+      DB_DATABASE: cms_kalite_en_db
+      DB_USERNAME: kalite_user
+      DB_PASSWORD: kalite_pass
+    volumes:
+      - ./en:/var/www/kalite-en
+      - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
+    depends_on:
+      cms_kalite_db:
+        condition: service_healthy
+
+  cms_kalite_en_web:
+    image: nginx:alpine
+    container_name: cms-kalite-en-web
+    hostname: cms-kalite-en-web
+    restart: unless-stopped
+    ports:
+      - "9031:80"
+    volumes:
+      - ./en:/var/www/kalite-en
+      - ./nginx/conf.d/app-en.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - cms_kalite_en_app
+
+volumes:
+  kalite_db_data:

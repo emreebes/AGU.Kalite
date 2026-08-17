@@ -1,0 +1,216 @@
+/*
+Flaticon icon font: Flaticon
+Creation date: 19/05/2020 01:24
+*/
+
+@font-face {
+  font-family: "Flaticon";
+  src: url("./Flaticon.eot");
+  src: url("./Flaticon.eot?#iefix") format("embedded-opentype"),
+  url("./Flaticon.woff2") format("woff2"),
+  url("./Flaticon.woff") format("woff"),
+  url("./Flaticon.ttf") format("truetype"),
+  url("./Flaticon.svg#Flaticon") format("svg");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@media screen and (-webkit-min-device-pixel-ratio:0) {
+  @font-face {
+    font-family: "Flaticon";
+    src: url("./Flaticon.svg#Flaticon") format("svg");
+  }
+}
+
+.fi:before{
+  display: inline-block;
+  font-family: "Flaticon";
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-decoration: inherit;
+  text-rendering: optimizeLegibility;
+  text-transform: none;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-smoothing: antialiased;
+}
+
+.flaticon-money-bag-with-dollar-symbol:before { content: "\f100"; }
+.flaticon-brain:before { content: "\f101"; }
+.flaticon-powerpoint:before { content: "\f102"; }
+.flaticon-clock:before { content: "\f103"; }
+.flaticon-pencil:before { content: "\f104"; }
+.flaticon-secure:before { content: "\f105"; }
+.flaticon-telescope:before { content: "\f106"; }
+.flaticon-education:before { content: "\f107"; }
+.flaticon-folders:before { content: "\f108"; }
+.flaticon-certifcate:before { content: "\f109"; }
+.flaticon-globe3:before { content: "\f10a"; }
+.flaticon-classes:before { content: "\f10b"; }
+.flaticon-searching:before { content: "\f10c"; }
+.flaticon-box:before { content: "\f10d"; }
+.flaticon-dollar:before { content: "\f10e"; }
+.flaticon-sales:before { content: "\f10f"; }
+.flaticon-chat-box:before { content: "\f110"; }
+.flaticon-bar-chart3:before { content: "\f111"; }
+.flaticon-target:before { content: "\f112"; }
+.flaticon-settings:before { content: "\f113"; }
+.flaticon-id-card:before { content: "\f114"; }
+.flaticon-info:before { content: "\f115"; }
+.flaticon-bussinessman:before { content: "\f116"; }
+.flaticon-puzzle-part:before { content: "\f117"; }
+.flaticon-bussineswoman:before { content: "\f118"; }
+.flaticon-edit:before { content: "\f119"; }
+.flaticon-find:before { content: "\f11a"; }
+.flaticon-bar-chart:before { content: "\f11b"; }
+.flaticon-calling:before { content: "\f11c"; }
+.flaticon-wireless:before { content: "\f11d"; }
+.flaticon-download:before { content: "\f11e"; }
+.flaticon-circular-chart:before { content: "\f11f"; }
+.flaticon-calendar:before { content: "\f120"; }
+.flaticon-signs-at:before { content: "\f121"; }
+.flaticon-stopwatch:before { content: "\f122"; }
+.flaticon-settings-1:before { content: "\f123"; }
+.flaticon-like:before { content: "\f124"; }
+.flaticon-handshake:before { content: "\f125"; }
+.flaticon-video:before { content: "\f126"; }
+.flaticon-gauge:before { content: "\f127"; }
+.flaticon-tools:before { content: "\f128"; }
+.flaticon-list:before { content: "\f129"; }
+.flaticon-zoom-in:before { content: "\f12a"; }
+.flaticon-zoom-out:before { content: "\f12b"; }
+.flaticon-envelope:before { content: "\f12c"; }
+.flaticon-stopwatch2:before { content: "\f12d"; }
+.flaticon-arrow-right:before { content: "\f12e"; }
+.flaticon-arrow-left:before { content: "\f12f"; }
+.flaticon-picture:before { content: "\f130"; }
+.flaticon-dislike:before { content: "\f131"; }
+.flaticon-science:before { content: "\f132"; }
+.flaticon-open:before { content: "\f133"; }
+.flaticon-award:before { content: "\f134"; }
+.flaticon-tag:before { content: "\f135"; }
+.flaticon-airplane:before { content: "\f136"; }
+.flaticon-pie-chart2:before { content: "\f137"; }
+.flaticon-bar-chart2:before { content: "\f138"; }
+.flaticon-helpdesk:before { content: "\f139"; }
+.flaticon-checklist:before { content: "\f13a"; }
+.flaticon-pie-chart:before { content: "\f13b"; }
+.flaticon-facebook:before { content: "\f13c"; }
+.flaticon-linkedin:before { content: "\f13d"; }
+.flaticon-twitter:before { content: "\f13e"; }
+.flaticon-youtube:before { content: "\f13f"; }
+.flaticon-printer:before { content: "\f140"; }
+.flaticon-speaker:before { content: "\f141"; }
+.flaticon-file:before { content: "\f142"; }
+.flaticon-art-palette:before { content: "\f143"; }
+.flaticon-mountain:before { content: "\f144"; }
+.flaticon-nuclear:before { content: "\f145"; }
+.flaticon-messenger:before { content: "\f146"; }
+.flaticon-art-board:before { content: "\f147"; }
+.flaticon-earth-globe:before { content: "\f148"; }
+.flaticon-cloud-upload:before { content: "\f149"; }
+.flaticon-megaphone:before { content: "\f14a"; }
+.flaticon-cloud-download:before { content: "\f14b"; }
+.flaticon-microscope:before { content: "\f14c"; }
+.flaticon-microphone2:before { content: "\f14d"; }
+.flaticon-university:before { content: "\f14e"; }
+.flaticon-scholarship:before { content: "\f14f"; }
+.flaticon-globe:before { content: "\f150"; }
+.flaticon-diploma:before { content: "\f151"; }
+.flaticon-books:before { content: "\f152"; }
+.flaticon-graduate-cap2:before { content: "\f153"; }
+.flaticon-microphone:before { content: "\f154"; }
+.flaticon-settings-with-globe:before { content: "\f155"; }
+.flaticon-graduate-cap:before { content: "\f156"; }
+.flaticon-classroom:before { content: "\f157"; }
+
+$font-Flaticon-money-bag-with-dollar-symbol: "\f100";
+$font-Flaticon-brain: "\f101";
+$font-Flaticon-powerpoint: "\f102";
+$font-Flaticon-clock: "\f103";
+$font-Flaticon-pencil: "\f104";
+$font-Flaticon-secure: "\f105";
+$font-Flaticon-telescope: "\f106";
+$font-Flaticon-education: "\f107";
+$font-Flaticon-folders: "\f108";
+$font-Flaticon-certifcate: "\f109";
+$font-Flaticon-globe3: "\f10a";
+$font-Flaticon-classes: "\f10b";
+$font-Flaticon-searching: "\f10c";
+$font-Flaticon-box: "\f10d";
+$font-Flaticon-dollar: "\f10e";
+$font-Flaticon-sales: "\f10f";
+$font-Flaticon-chat-box: "\f110";
+$font-Flaticon-bar-chart3: "\f111";
+$font-Flaticon-target: "\f112";
+$font-Flaticon-settings: "\f113";
+$font-Flaticon-id-card: "\f114";
+$font-Flaticon-info: "\f115";
+$font-Flaticon-bussinessman: "\f116";
+$font-Flaticon-puzzle-part: "\f117";
+$font-Flaticon-bussineswoman: "\f118";
+$font-Flaticon-edit: "\f119";
+$font-Flaticon-find: "\f11a";
+$font-Flaticon-bar-chart: "\f11b";
+$font-Flaticon-calling: "\f11c";
+$font-Flaticon-wireless: "\f11d";
+$font-Flaticon-download: "\f11e";
+$font-Flaticon-circular-chart: "\f11f";
+$font-Flaticon-calendar: "\f120";
+$font-Flaticon-signs-at: "\f121";
+$font-Flaticon-stopwatch: "\f122";
+$font-Flaticon-settings-1: "\f123";
+$font-Flaticon-like: "\f124";
+$font-Flaticon-handshake: "\f125";
+$font-Flaticon-video: "\f126";
+$font-Flaticon-gauge: "\f127";
+$font-Flaticon-tools: "\f128";
+$font-Flaticon-list: "\f129";
+$font-Flaticon-zoom-in: "\f12a";
+$font-Flaticon-zoom-out: "\f12b";
+$font-Flaticon-envelope: "\f12c";
+$font-Flaticon-stopwatch2: "\f12d";
+$font-Flaticon-arrow-right: "\f12e";
+$font-Flaticon-arrow-left: "\f12f";
+$font-Flaticon-picture: "\f130";
+$font-Flaticon-dislike: "\f131";
+$font-Flaticon-science: "\f132";
+$font-Flaticon-open: "\f133";
+$font-Flaticon-award: "\f134";
+$font-Flaticon-tag: "\f135";
+$font-Flaticon-airplane: "\f136";
+$font-Flaticon-pie-chart2: "\f137";
+$font-Flaticon-bar-chart2: "\f138";
+$font-Flaticon-helpdesk: "\f139";
+$font-Flaticon-checklist: "\f13a";
+$font-Flaticon-pie-chart: "\f13b";
+$font-Flaticon-facebook: "\f13c";
+$font-Flaticon-linkedin: "\f13d";
+$font-Flaticon-twitter: "\f13e";
+$font-Flaticon-youtube: "\f13f";
+$font-Flaticon-printer: "\f140";
+$font-Flaticon-speaker: "\f141";
+$font-Flaticon-file: "\f142";
+$font-Flaticon-art-palette: "\f143";
+$font-Flaticon-mountain: "\f144";
+$font-Flaticon-nuclear: "\f145";
+$font-Flaticon-messenger: "\f146";
+$font-Flaticon-art-board: "\f147";
+$font-Flaticon-earth-globe: "\f148";
+$font-Flaticon-cloud-upload: "\f149";
+$font-Flaticon-megaphone: "\f14a";
+$font-Flaticon-cloud-download: "\f14b";
+$font-Flaticon-microscope: "\f14c";
+$font-Flaticon-microphone2: "\f14d";
+$font-Flaticon-university: "\f14e";
+$font-Flaticon-scholarship: "\f14f";
+$font-Flaticon-globe: "\f150";
+$font-Flaticon-diploma: "\f151";
+$font-Flaticon-books: "\f152";
+$font-Flaticon-graduate-cap2: "\f153";
+$font-Flaticon-microphone: "\f154";
+$font-Flaticon-settings-with-globe: "\f155";
+$font-Flaticon-graduate-cap: "\f156";
+$font-Flaticon-classroom: "\f157";

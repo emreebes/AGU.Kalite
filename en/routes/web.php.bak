@@ -1,0 +1,68 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| This file is where you may define all of the routes that are handled
+| by your application. Just tell Laravel the URIs it should respond
+| to using a Closure or controller method. Build something great!
+|
+*/
+
+Route::get('/', function () {
+    return view('index');
+});
+
+Route::get('/kisiler', function(){
+    return view('person-list');
+});
+
+Route::get('/yonetim', function(){
+    return view('administration-list');
+});
+
+Route::get('/akademik-kadro', function(){
+    return view('academic-list');
+});
+
+Route::get('/danisma-kurulu', function(){
+    return view('advisory-board-list');
+});
+
+Route::get('/idari-ve-teknik', function(){
+    return view('staff-list');
+});
+
+Route::get('/kisi/{slug}', function($slug){
+    return view('person-details')->with('slug', $slug);
+});
+
+Route::get('/haberler', function(){
+    return view('news-list');
+});
+
+Route::get('/haber/{slug}', function($slug){
+    return view('news-details')->with('slug', $slug);
+});
+
+Route::get('/etkinlikler', function(){
+    return view('event-list');
+});
+
+Route::get('/etkinlik/{slug}', function($slug){
+    return view('event-details')->with('slug', $slug);
+});
+
+Route::get('/duyurular', function(){
+    return view('announcement-list');
+});
+
+Route::get('/duyuru/{slug}', function($slug){
+    return view('announcement-details')->with('slug', $slug);
+});
+
+Route::get('/{slug}', function($slug){
+    return view('page-details')->with('slug', $slug);
+});
