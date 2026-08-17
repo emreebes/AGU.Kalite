@@ -1,5 +1,7 @@
 # Laravel uploads
 public/uploads/kalite/
+en/public/uploads/kalite/
+tr/public/uploads/kalite/
 
 # Environment
 .env
