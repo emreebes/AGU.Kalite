@@ -7,6 +7,24 @@ use Prologue\Alerts\Facades\Alert;
 
 class MenuItemCrudController extends BackpackMenuItemCrudController
 {
+    public function setup()
+    {
+        parent::setup();
+
+        $this->crud->addColumn([
+            'name' => 'sort_order',
+            'label' => 'Sıra',
+            'type' => 'number',
+        ]);
+
+        $this->crud->addField([
+            'name' => 'sort_order',
+            'label' => 'Sıra',
+            'type' => 'number',
+            'attributes' => ['min' => 1],
+        ]);
+    }
+
     public function setupDeleteOperation()
     {
         // Parent setup'ı çalıştır

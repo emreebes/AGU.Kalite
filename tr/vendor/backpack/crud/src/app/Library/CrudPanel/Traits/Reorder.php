@@ -21,8 +21,10 @@ trait Reorder
         \DB::beginTransaction();
         foreach ($request as $key => $entry) {
             if ($entry['item_id'] != '' && $entry['item_id'] != null) {
+                $parentId = empty($entry['parent_id']) || $entry['parent_id'] === '0' ? null : $entry['parent_id'];
+
                 $item = $this->model->where($primaryKey, $entry['item_id'])->update([
-                    'parent_id' => empty($entry['parent_id']) ? null : $entry['parent_id'],
+                    'parent_id' => $parentId,
                     'depth'     => empty($entry['depth']) ? null : $entry['depth'],
                     'lft'       => empty($entry['left']) ? null : $entry['left'],
                     'rgt'       => empty($entry['right']) ? null : $entry['right'],

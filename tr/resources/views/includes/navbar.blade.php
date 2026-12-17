@@ -54,7 +54,7 @@
                                     use Backpack\MenuCRUD\app\Models\MenuItem;
                                     use Backpack\PageManager\app\Models\Page;
 
-                                    $menuItems = MenuItem::whereNull('parent_id')->orderBy('lft')->get();
+                                    $menuItems = MenuItem::whereNull('parent_id')->ordered()->get();
 
                                     function renderMenu($items) {
                                         foreach ($items as $item) {
@@ -64,7 +64,7 @@
                                                 $link = $page ? $page->slug : '#';
                                             }
 
-                                            $children = MenuItem::where('parent_id', $item->id)->orderBy('lft')->get();
+                                            $children = MenuItem::where('parent_id', $item->id)->ordered()->get();
 
                                             if ($children->count()) {
                                                 echo '<li class="has-children">';

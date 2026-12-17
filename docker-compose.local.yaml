@@ -27,11 +27,18 @@ services:
     restart: unless-stopped
     working_dir: /var/www/kalite-tr
     environment:
-      DB_HOST: cms-kalite-db
+      APP_NAME: "KALİTE KOORDİNATÖRLÜĞÜ"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: https://kalite.agu.edu.tr
+      DB_HOST: dockerdb.agu.edu.tr
       DB_PORT: 3306
       DB_DATABASE: cms_kalite_tr_db
-      DB_USERNAME: kalite_user
-      DB_PASSWORD: kalite_pass
+      DB_USERNAME: agu_user_for_cms
+      DB_PASSWORD: WXZPGBqs*
+      TIMEZONE: Europe/Istanbul
+      LOCALE: tr
+      FALLBACK_LOCALE: en
     volumes:
       - ./tr:/var/www/kalite-tr
       - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini
@@ -61,11 +68,18 @@ services:
     restart: unless-stopped
     working_dir: /var/www/kalite-en
     environment:
-      DB_HOST: cms-kalite-db
+      APP_NAME: "KALİTE KOORDİNATÖRLÜĞÜ"
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: https://kalite.agu.edu.tr
+      DB_HOST: dockerdb.agu.edu.tr
       DB_PORT: 3306
-      DB_DATABASE: cms_kalite_en_db
-      DB_USERNAME: kalite_user
-      DB_PASSWORD: kalite_pass
+      DB_DATABASE: cms_kalite_tr_db
+      DB_USERNAME: agu_user_for_cms
+      DB_PASSWORD: WXZPGBqs*
+      TIMEZONE: Europe/Istanbul
+      LOCALE: tr
+      FALLBACK_LOCALE: en
     volumes:
       - ./en:/var/www/kalite-en
       - ./php/local.ini:/usr/local/etc/php/conf.d/local.ini

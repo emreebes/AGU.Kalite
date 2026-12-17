@@ -18,7 +18,7 @@
                                     @php
                                         $dropdown = null;
                                         $link = $menuItem->link;
-                                        $subMenuItems = \Backpack\MenuCRUD\app\Models\MenuItem::where('parent_id', $menuItem->id)->orderBy('lft')->get();
+                                        $subMenuItems = \Backpack\MenuCRUD\app\Models\MenuItem::where('parent_id', $menuItem->id)->ordered()->get();
                                         if (isset($subMenuItems) && count($subMenuItems) > 0) {
                                             $page = \Backpack\PageManager\app\Models\Page::whereId($menuItem->page_id)->first();
                                             if(isset($page)) {

@@ -40,7 +40,7 @@ function tree_element($entry, $key, $all_entries, $crud)
         // see if this element has any children
         $children = [];
         foreach ($all_entries as $key => $subentry) {
-            if ($subentry->parent_id == $entry->getKey()) {
+            if ((string) $subentry->parent_id === (string) $entry->getKey()) {
                 $children[] = $subentry;
             }
         }
@@ -72,7 +72,7 @@ function tree_element($entry, $key, $all_entries, $crud)
             <?php
                 $all_entries = collect($entries->all())->sortBy('lft')->keyBy($crud->getModel()->getKeyName());
                 $root_entries = $all_entries->filter(function ($item) {
-                    return $item->parent_id == 0;
+                    return is_null($item->parent_id) || $item->parent_id == 0;
                 });
                 foreach ($root_entries as $key => $entry) {
                     $root_entries[$key] = tree_element($entry, $key, $all_entries, $crud);

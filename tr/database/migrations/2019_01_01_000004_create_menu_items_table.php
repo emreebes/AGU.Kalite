@@ -18,6 +18,7 @@ class CreateMenuItemsTable extends Migration
             $table->bigIncrements('id');
             $table->unsignedBigInteger('menu_id')->nullable();
             $table->unsignedBigInteger('parent_id')->nullable();
+            $table->integer('sort_order')->nullable();
             $table->integer('lft')->nullable();
             $table->integer('rgt')->nullable();
             $table->integer('depth')->nullable();

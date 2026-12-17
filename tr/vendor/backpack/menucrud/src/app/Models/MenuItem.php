@@ -4,13 +4,26 @@ namespace Backpack\MenuCRUD\app\Models;
 
 use Backpack\CRUD\app\Models\Traits\CrudTrait;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 
 class MenuItem extends Model
 {
     use CrudTrait;
 
     protected $table = 'menu_items';
-    protected $fillable = ['name', 'type', 'link', 'page_id', 'parent_id'];
+    protected $fillable = ['name', 'type', 'link', 'page_id', 'parent_id', 'sort_order'];
+
+    public function scopeOrdered($query)
+    {
+        if (! Schema::hasColumn($query->getModel()->getTable(), 'sort_order')) {
+            return $query->orderBy('lft', 'ASC');
+        }
+
+        return $query
+            ->orderByRaw('sort_order IS NULL ASC')
+            ->orderBy('sort_order', 'ASC')
+            ->orderBy('lft', 'ASC');
+    }
 
     public function parent()
     {
@@ -33,7 +46,7 @@ class MenuItem extends Model
      */
     public static function getTree()
     {
-        $menu = self::orderBy('lft')->get();
+        $menu = self::ordered()->get();
 
         if ($menu->count()) {
             foreach ($menu as $k => $menu_item) {
